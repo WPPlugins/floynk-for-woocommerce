@@ -1,0 +1,39 @@
+/* Floynk Bol.com admin page */
+.floynk-bolcom-page .floynk-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 20px;
+}
+.floynk-bolcom-page .floynk-card h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f0f1;
+}
+.floynk-bolcom-page .wp-list-table {
+    margin-top: 10px;
+}
+.floynk-bolcom-page .form-table th {
+    width: 180px;
+}
+.floynk-bolcom-page .floynk-text-error { color: #d63638; }
+.floynk-bolcom-page .floynk-text-success { color: #00a32a; }
+.floynk-bolcom-page .floynk-text-success .dashicons { vertical-align: middle; }
+
+.floynk-bolcom-page .floynk-import-section { margin: 8px 0 0 0; }
+.floynk-bolcom-page .floynk-progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0 0 8px 0;
+}
+.floynk-bolcom-page .floynk-progress-bar__fill {
+    height: 100%;
+    background: #2271b1;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+.floynk-bolcom-page .floynk-import-status-text { margin: 0; color: #50575e; }
+.floynk-bolcom-page .floynk-import-result-text { margin: 0; }

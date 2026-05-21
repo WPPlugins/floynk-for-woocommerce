@@ -1,0 +1,43 @@
+{
+    "name": "floynk/woocommerce-integration",
+    "description": "WooCommerce integration plugin for Floynk",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "autoload": {
+        "psr-4": {
+            "Floynk\\": "includes/"
+        },
+        "files": [
+            "includes/Core/functions.php"
+        ],
+        "classmap": [
+            "includes/"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Floynk\\Tests\\": "tests/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Floynk",
+            "email": "dev@floynk.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.0"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "dump-autoload": "@composer dump-autoload --optimize"
+    }
+}

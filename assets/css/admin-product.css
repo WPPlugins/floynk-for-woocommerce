@@ -1,0 +1,265 @@
+/**
+ * Floynk Admin Product Edit Page Styles
+ *
+ * Styles for product edit pages including:
+ * - Floynk sync meta box styling
+ * - Field validation
+ *
+ * Repricer-specific styles are in repricer.css.
+ *
+ * @package Floynk
+ * @since 1.0.0
+ */
+
+/* ==========================================================================
+   Field Validation Styles
+   ========================================================================== */
+
+/* Error highlight for invalid fields */
+.floynk-field-error,
+input.floynk-field-error,
+select.floynk-field-error,
+textarea.floynk-field-error {
+    border-color: #d63638 !important;
+    box-shadow: 0 0 0 1px #d63638 !important;
+}
+
+/* Warning highlight */
+.floynk-field-warning {
+    border-color: #dba617 !important;
+    box-shadow: 0 0 0 1px #dba617 !important;
+}
+
+/* Success highlight */
+.floynk-field-success {
+    border-color: #00a32a !important;
+    box-shadow: 0 0 0 1px #00a32a !important;
+}
+
+/* Validation messages */
+.floynk-validation-error {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #d63638;
+    line-height: 1.4;
+}
+
+.floynk-validation-warning {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #856404;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   Floynk Side Meta Box
+   ========================================================================== */
+
+#floynk-product-details .inside {
+    padding: 12px;
+}
+
+/* Status section styling */
+.floynk-product-details .floynk-status-section {
+    padding-bottom: 12px;
+}
+
+.floynk-product-details .floynk-status-section p {
+    margin: 0 0 10px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.floynk-product-details .floynk-status-section p:last-child {
+    margin-bottom: 0;
+}
+
+.floynk-product-details .floynk-status-section strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #1d2327;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* Error display */
+.floynk-product-details .floynk-error {
+    color: #dc3232;
+    font-size: 11px;
+    display: block;
+    margin-top: 4px;
+    padding: 4px 8px;
+    background: #fcf0f1;
+    border-radius: 3px;
+}
+
+/* ==========================================================================
+   Sync Actions in Meta Box
+   ========================================================================== */
+
+.floynk-product-details .floynk-actions {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.floynk-product-details .floynk-actions .button {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.floynk-product-details .floynk-actions .button .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.floynk-product-details .floynk-actions .spinner {
+    float: none;
+    margin: 0 4px;
+    visibility: hidden;
+}
+
+.floynk-product-details .floynk-actions .spinner.is-active {
+    visibility: visible;
+}
+
+.floynk-product-details .floynk-actions .sync-status {
+    font-size: 12px;
+    color: #50575e;
+}
+
+.floynk-product-details .floynk-actions .sync-status.success {
+    color: #00a32a;
+}
+
+.floynk-product-details .floynk-actions .sync-status.error {
+    color: #d63638;
+}
+
+/* ==========================================================================
+   Tooltip Styles
+   ========================================================================== */
+
+.floynk-tooltip-trigger {
+    position: relative;
+    cursor: help;
+    display: inline-flex;
+    align-items: center;
+}
+
+.floynk-tooltip-trigger .dashicons-info {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: #646970;
+    margin-left: 4px;
+}
+
+.floynk-tooltip-trigger:hover .dashicons-info {
+    color: #2271b1;
+}
+
+.floynk-tooltip-content {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    background: #1d2327;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1.4;
+    white-space: nowrap;
+    border-radius: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    z-index: 1000;
+    margin-bottom: 6px;
+}
+
+.floynk-tooltip-content::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #1d2327;
+}
+
+.floynk-tooltip-trigger:hover .floynk-tooltip-content {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==========================================================================
+   Loading & Processing States
+   ========================================================================== */
+
+.floynk-processing {
+    position: relative;
+    pointer-events: none;
+}
+
+.floynk-processing::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.floynk-processing .button {
+    opacity: 0.5;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media screen and (max-width: 782px) {
+    .floynk-product-details .floynk-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .floynk-product-details .floynk-actions .button {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 8px;
+    }
+
+    .floynk-product-details .floynk-actions .button:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+    .floynk-product-details .floynk-actions {
+        display: none !important;
+    }
+}
+
+/* Floynk product meta box */
+.floynk-error { color: #dc3232; }
+.floynk-actions { margin-top: 12px; }
+.floynk-actions .spinner { float: none; margin: 0 4px; }
+.floynk-actions .sync-status { font-size: 12px; }

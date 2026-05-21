@@ -1,0 +1,384 @@
+/**
+ * Floynk onboarding wizard styles.
+ *
+ * Scoped to the `.floynk-onboarding` wrapper so none of these rules leak
+ * into other admin pages. Uses native wp-admin tokens where possible
+ * (#c3c4c7 borders, #2271b1 primary, #00a32a success) so the wizard
+ * feels at home in WordPress.
+ */
+
+.floynk-onboarding {
+    max-width: 880px;
+    margin: 20px auto 40px;
+}
+
+.floynk-onboarding__header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.floynk-onboarding__title {
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0 0 6px;
+    padding: 0;
+    color: #1d2327;
+}
+
+.floynk-onboarding__subtitle {
+    margin: 0;
+    color: #646970;
+    font-size: 15px;
+}
+
+/* ------------------------------------------------------------------
+ * Stepper
+ * ------------------------------------------------------------------ */
+.floynk-onboarding__stepper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    counter-reset: none;
+    position: relative;
+}
+
+.floynk-onboarding__stepper::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 36px;
+    right: 36px;
+    height: 2px;
+    background: #dcdcde;
+    z-index: 0;
+}
+
+.floynk-onboarding__stepper-item {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.floynk-onboarding__stepper-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #dcdcde;
+    color: #646970;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.floynk-onboarding__stepper-number .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.floynk-onboarding__stepper-label {
+    display: block;
+    margin-top: 8px;
+    color: #646970;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.floynk-onboarding__stepper-item.is-current .floynk-onboarding__stepper-number {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+}
+
+.floynk-onboarding__stepper-item.is-current .floynk-onboarding__stepper-label {
+    color: #2271b1;
+    font-weight: 600;
+}
+
+.floynk-onboarding__stepper-item.is-done .floynk-onboarding__stepper-number {
+    background: #00a32a;
+    border-color: #00a32a;
+    color: #fff;
+}
+
+.floynk-onboarding__stepper-item.is-done .floynk-onboarding__stepper-label {
+    color: #1d2327;
+}
+
+/* ------------------------------------------------------------------
+ * Step body
+ * ------------------------------------------------------------------ */
+.floynk-onboarding__body {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+    padding: 32px 36px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.floynk-onboarding__step {
+    display: none;
+}
+
+.floynk-onboarding__step.is-active {
+    display: block;
+}
+
+.floynk-onboarding__step h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: #1d2327;
+}
+
+.floynk-onboarding__step h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #1d2327;
+}
+
+.floynk-onboarding__lede {
+    color: #50575e;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 20px;
+    max-width: 640px;
+}
+
+.floynk-onboarding__result {
+    display: inline-block;
+    margin: 0 0 0 10px;
+    font-size: 13px;
+    min-height: 20px;
+}
+
+/* ------------------------------------------------------------------
+ * Step 1 — two-choice layout + API key reveal
+ * ------------------------------------------------------------------ */
+.floynk-onboarding__choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 18px;
+}
+
+.floynk-onboarding__choice {
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    padding: 20px;
+    background: #f6f7f7;
+}
+
+.floynk-onboarding__choice h3 {
+    margin-top: 0;
+}
+
+.floynk-onboarding__choice p {
+    color: #50575e;
+    font-size: 13px;
+    margin: 0 0 14px;
+}
+
+.floynk-onboarding__key-reveal {
+    margin-top: 24px;
+    padding: 18px;
+    background: #f0f6fc;
+    border: 1px solid #c5d9ed;
+    border-radius: 6px;
+}
+
+.floynk-onboarding__key-reveal p {
+    margin-top: 0;
+}
+
+.floynk-onboarding__key-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin: 10px 0 14px;
+}
+
+.floynk-onboarding__key-row code {
+    flex: 1;
+    background: transparent;
+    padding: 0;
+    font-size: 13px;
+    word-break: break-all;
+    color: #1d2327;
+}
+
+/* ------------------------------------------------------------------
+ * Step 3 — import progress bar
+ * ------------------------------------------------------------------ */
+.floynk-import-section {
+	margin: 24px 0;
+}
+
+.floynk-progress-bar {
+	width: 100%;
+	height: 20px;
+	background: #e0e0e0;
+	border-radius: 10px;
+	overflow: hidden;
+	margin: 16px 0;
+}
+
+.floynk-progress-bar__fill {
+	height: 100%;
+	background: #2271b1;
+	border-radius: 10px;
+	transition: width 0.3s ease;
+}
+
+.floynk-import-done {
+	margin-top: 16px;
+}
+
+/* ------------------------------------------------------------------
+ * Step 4 — strategy picker
+ * ------------------------------------------------------------------ */
+.floynk-onboarding__strategies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.floynk-onboarding__strategy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 22px 20px;
+    background: #fff;
+    border: 2px solid #dcdcde;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.floynk-onboarding__strategy:hover:not(:disabled) {
+    border-color: #2271b1;
+    box-shadow: 0 2px 8px rgba(34, 113, 177, 0.12);
+    transform: translateY(-1px);
+}
+
+.floynk-onboarding__strategy:focus {
+    outline: none;
+    border-color: #2271b1;
+    box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.2);
+}
+
+.floynk-onboarding__strategy:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.floynk-onboarding__strategy.is-chosen {
+    border-color: #00a32a;
+    box-shadow: 0 0 0 2px rgba(0, 163, 42, 0.15);
+}
+
+.floynk-onboarding__strategy.is-recommended {
+    border-color: #2271b1;
+}
+
+.floynk-onboarding__strategy-badge {
+    position: absolute;
+    top: -10px;
+    right: 14px;
+    background: #2271b1;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 10px;
+}
+
+.floynk-onboarding__strategy-title {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d2327;
+    margin-bottom: 8px;
+}
+
+.floynk-onboarding__strategy-desc {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #50575e;
+}
+
+/* ------------------------------------------------------------------
+ * Step 5 — success & next-actions cards
+ * ------------------------------------------------------------------ */
+.floynk-onboarding__next-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.floynk-onboarding__next-card {
+    padding: 20px;
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+}
+
+.floynk-onboarding__next-card h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.floynk-onboarding__next-card p {
+    color: #50575e;
+    font-size: 13px;
+    margin: 0 0 14px;
+    min-height: 42px;
+}
+
+/* ------------------------------------------------------------------
+ * Skip link
+ * ------------------------------------------------------------------ */
+.floynk-onboarding__skip {
+    text-align: center;
+    margin-top: 18px;
+    margin-bottom: 0;
+}
+
+.floynk-onboarding__skip-link {
+    color: #646970;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.floynk-onboarding__skip-link:hover {
+    color: #1d2327;
+}
+
+/* Kill the default wp-admin H1 margin inside our wrap so the centered
+ * header lines up cleanly. */
+.floynk-onboarding .notice.inline {
+    margin: 10px 0 18px;
+}

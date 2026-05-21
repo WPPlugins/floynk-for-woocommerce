@@ -1,0 +1,489 @@
+/**
+ * Floynk Repricer Styles
+ *
+ * Styles for repricer-specific UI elements:
+ * - Product list repricer column
+ * - Buybox yes/no indicators
+ * - Country flag badges
+ * - Repricer status badges
+ * - Price display
+ * - Repricer metabox on product detail
+ * - Per-account sections
+ * - Form field layout
+ * - Action button styles
+ *
+ * @package Floynk
+ * @since 1.3.0
+ */
+
+/* ==========================================================================
+   Product List — Repricer Column
+   ========================================================================== */
+
+.widefat .column-floynk_repricer {
+    width: 180px;
+}
+
+.widefat th.column-floynk_repricer {
+    font-weight: 600;
+}
+
+.widefat td.column-floynk_repricer {
+    vertical-align: middle;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   Buybox Indicators
+   ========================================================================== */
+
+.floynk-buybox-yes,
+.floynk-buybox-no {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+.floynk-buybox-yes {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.floynk-buybox-yes::before {
+    content: '\2714'; /* checkmark */
+    font-size: 10px;
+}
+
+.floynk-buybox-no {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.floynk-buybox-no::before {
+    content: '\2718'; /* X mark */
+    font-size: 10px;
+}
+
+/* ==========================================================================
+   Country Flag Badges
+   ========================================================================== */
+
+.floynk-country-flag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+    margin-left: 4px;
+    background: #e8eaed;
+    color: #3c4043;
+    border: 1px solid #dadce0;
+}
+
+.floynk-country-flag.flag-nl {
+    background: #ff6f00;
+    color: #fff;
+    border-color: #e65100;
+}
+
+.floynk-country-flag.flag-be {
+    background: #fdd835;
+    color: #1a1a1a;
+    border-color: #f9a825;
+}
+
+/* ==========================================================================
+   Repricer Status Badges
+   ========================================================================== */
+
+.floynk-repricer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.floynk-repricer-status.status-active {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.floynk-repricer-status.status-inactive {
+    background: #f8f9fa;
+    color: #6c757d;
+    border: 1px solid #dee2e6;
+}
+
+/* ==========================================================================
+   Price Display
+   ========================================================================== */
+
+.floynk-repricer-price {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1d2327;
+    white-space: nowrap;
+}
+
+.floynk-repricer-price .currency {
+    font-weight: 400;
+    color: #646970;
+}
+
+/* Column detail line */
+.floynk-repricer-detail {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: #646970;
+}
+
+.floynk-repricer-no-data {
+    color: #a7aaad;
+    font-style: italic;
+    font-size: 11px;
+}
+
+/* ==========================================================================
+   Repricer Metabox Container
+   ========================================================================== */
+
+.floynk-repricer-metabox {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.floynk-repricer-metabox .floynk-repricer-no-ean {
+    padding: 12px;
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.floynk-repricer-metabox .floynk-repricer-empty {
+    padding: 12px;
+    background: #f0f0f1;
+    color: #646970;
+    border-radius: 4px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.floynk-repricer-metabox .floynk-repricer-error {
+    padding: 12px;
+    background: #fcf0f1;
+    color: #d63638;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* ==========================================================================
+   Per-Account Sections
+   ========================================================================== */
+
+.floynk-repricer-account {
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+}
+
+.floynk-repricer-account:last-child {
+    margin-bottom: 0;
+}
+
+.floynk-repricer-account h4 {
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #dcdcde;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d2327;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.floynk-repricer-account h4 .floynk-country-flag {
+    margin-left: 0;
+}
+
+/* Read-only info grid */
+.floynk-repricer-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+.floynk-repricer-info dt {
+    color: #646970;
+    font-weight: 400;
+}
+
+.floynk-repricer-info dd {
+    margin: 0;
+    color: #1d2327;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   Repricer Form Fields
+   ========================================================================== */
+
+.floynk-repricer-field {
+    margin-bottom: 10px;
+}
+
+.floynk-repricer-field:last-child {
+    margin-bottom: 0;
+}
+
+.floynk-repricer-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1d2327;
+    margin-bottom: 4px;
+}
+
+.floynk-repricer-field input[type="number"],
+.floynk-repricer-field input[type="text"] {
+    width: 100%;
+    padding: 5px 8px;
+    font-size: 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    box-sizing: border-box;
+}
+
+.floynk-repricer-field input[type="number"]:focus,
+.floynk-repricer-field input[type="text"]:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: none;
+}
+
+.floynk-repricer-field .field-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.floynk-repricer-field .field-row input {
+    flex: 1;
+}
+
+.floynk-repricer-field .field-row label {
+    display: inline;
+    font-weight: 400;
+    font-size: 12px;
+    white-space: nowrap;
+    margin-bottom: 0;
+}
+
+.floynk-repricer-field .description {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: #646970;
+    font-style: italic;
+}
+
+/* Activate repricer button in product list */
+.floynk-activate-repricer {
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+    padding: 2px 8px !important;
+}
+
+/* On/Off toggle — WordPress button with colored text */
+button.floynk-repricer-toggle-btn {
+    font-weight: 600 !important;
+}
+button.floynk-toggle-on {
+    color: #28a745 !important;
+}
+button.floynk-toggle-off {
+    color: #dc3545 !important;
+}
+button.floynk-repricer-toggle-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* Counter above product table */
+.floynk-repricer-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    background: #f0f0f1;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-left: 8px;
+}
+.floynk-repricer-counter__bar {
+    display: inline-block;
+    width: 80px;
+    height: 8px;
+    background: #dcdcde;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.floynk-repricer-counter__fill {
+    display: block;
+    height: 100%;
+    background: #2271b1;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+/* Checkbox toggle for active state */
+.floynk-repricer-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 3px;
+}
+
+.floynk-repricer-toggle label {
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Action Buttons
+   ========================================================================== */
+
+.floynk-repricer-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #dcdcde;
+}
+
+.floynk-repricer-actions .button {
+    font-size: 12px;
+    padding: 4px 10px;
+    min-height: 28px;
+    line-height: 1.6;
+}
+
+.floynk-repricer-actions .button-primary {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+}
+
+.floynk-repricer-actions .button-secondary {
+    background: #f6f7f7;
+}
+
+.floynk-repricer-actions .button .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    vertical-align: text-bottom;
+}
+
+/* Disabled/loading state */
+.floynk-repricer-actions .button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Quick Row Actions (product list)
+   ========================================================================== */
+
+.floynk-row-action {
+    cursor: pointer;
+}
+
+.floynk-row-action.floynk-row-action--processing {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media screen and (max-width: 1100px) {
+    .widefat .column-floynk_repricer {
+        width: 150px;
+    }
+}
+
+@media screen and (max-width: 782px) {
+    .widefat .column-floynk_repricer {
+        display: none;
+    }
+
+    .floynk-repricer-info {
+        grid-template-columns: 1fr;
+    }
+
+    .floynk-repricer-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .floynk-repricer-actions .button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .floynk-repricer-field .field-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+    .floynk-repricer-actions {
+        display: none !important;
+    }
+
+    .floynk-repricer-toggle {
+        display: none !important;
+    }
+}

@@ -1,0 +1,918 @@
+/**
+ * Floynk Admin Styles
+ *
+ * Shared styles for all Floynk admin pages including:
+ * - Dashboard page
+ * - Settings page
+ * - Navigation tabs
+ * - Common UI components
+ *
+ * @package Floynk
+ * @since 1.0.0
+ */
+
+/* ==========================================================================
+   CSS Custom Properties (Variables)
+   ========================================================================== */
+
+:root {
+    /* Brand Colors */
+    --floynk-primary: #2271b1;
+    --floynk-primary-hover: #135e96;
+    --floynk-primary-dark: #0a4b78;
+
+    /* Status Colors */
+    --floynk-success: #00a32a;
+    --floynk-success-light: #edfaef;
+    --floynk-success-border: #c3e6cb;
+    --floynk-warning: #dba617;
+    --floynk-warning-light: #fcf9e8;
+    --floynk-warning-border: #ffeeba;
+    --floynk-error: #d63638;
+    --floynk-error-light: #fcf0f1;
+    --floynk-error-border: #f5c6cb;
+    --floynk-info: #72aee6;
+    --floynk-info-light: #f0f6fc;
+
+    /* Neutral Colors */
+    --floynk-text-primary: #1d2327;
+    --floynk-text-secondary: #646970;
+    --floynk-text-muted: #8c8f94;
+    --floynk-border: #c3c4c7;
+    --floynk-border-light: #dcdcde;
+    --floynk-bg-light: #f6f7f7;
+    --floynk-bg-white: #ffffff;
+
+    /* Spacing */
+    --floynk-spacing-xs: 4px;
+    --floynk-spacing-sm: 8px;
+    --floynk-spacing-md: 12px;
+    --floynk-spacing-lg: 20px;
+    --floynk-spacing-xl: 30px;
+
+    /* Border Radius */
+    --floynk-radius-sm: 3px;
+    --floynk-radius-md: 4px;
+    --floynk-radius-lg: 8px;
+
+    /* Shadows */
+    --floynk-shadow-sm: 0 1px 1px rgba(0, 0, 0, 0.04);
+    --floynk-shadow-md: 0 2px 4px rgba(0, 0, 0, 0.08);
+    --floynk-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+    /* Transitions */
+    --floynk-transition-fast: 0.15s ease;
+    --floynk-transition-normal: 0.25s ease;
+}
+
+/* ==========================================================================
+   Layout & Wrapper
+   ========================================================================== */
+
+.floynk-admin-wrap {
+    max-width: 1200px;
+    margin: 20px 20px 0 0;
+}
+
+.floynk-admin-wrap .wp-heading-inline {
+    margin-bottom: 10px;
+}
+
+.floynk-admin-wrap h1 {
+    display: flex;
+    align-items: center;
+    gap: var(--floynk-spacing-sm);
+}
+
+.floynk-admin-wrap h1 .dashicons {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+    color: var(--floynk-primary);
+}
+
+.floynk-admin-content {
+    margin-top: var(--floynk-spacing-lg);
+}
+
+.floynk-admin-header {
+    margin-bottom: var(--floynk-spacing-lg);
+    padding-bottom: var(--floynk-spacing-md);
+    border-bottom: 1px solid var(--floynk-border-light);
+}
+
+.floynk-admin-description {
+    color: var(--floynk-text-secondary);
+    font-size: 14px;
+    margin: var(--floynk-spacing-sm) 0 0;
+}
+
+/* ==========================================================================
+   Navigation Tabs
+   ========================================================================== */
+
+.floynk-nav-tabs {
+    margin: 0 0 20px;
+    border-bottom: 1px solid #c3c4c7;
+}
+
+.floynk-nav-tabs .nav-tab {
+    margin-bottom: -1px;
+    padding: 10px 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.floynk-nav-tabs .nav-tab-active,
+.floynk-nav-tabs .nav-tab-active:hover,
+.floynk-nav-tabs .nav-tab-active:focus {
+    background: #fff;
+    border-bottom-color: #fff;
+    color: #1d2327;
+}
+
+.floynk-nav-tabs .nav-tab:hover {
+    background-color: #f0f0f1;
+}
+
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+
+.floynk-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.floynk-card h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f0f1;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.floynk-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Dashboard Layout
+   ========================================================================== */
+
+.floynk-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Full-width cards */
+.floynk-getting-started,
+.floynk-sync-status {
+    grid-column: 1 / -1;
+}
+
+/* ==========================================================================
+   Connection Status
+   ========================================================================== */
+
+.floynk-connection-status .floynk-status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    padding: 12px 0;
+}
+
+.floynk-status-indicator.status-connected {
+    color: #00a32a;
+}
+
+.floynk-status-indicator.status-disconnected {
+    color: #d63638;
+}
+
+.floynk-status-indicator .dashicons {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+}
+
+/* ==========================================================================
+   Quick Actions
+   ========================================================================== */
+
+.floynk-actions-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.floynk-actions-grid .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+}
+
+.floynk-actions-grid .button .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+/* ==========================================================================
+   Getting Started Steps
+   ========================================================================== */
+
+.floynk-steps {
+    margin: 0;
+    padding-left: 25px;
+    counter-reset: step-counter;
+}
+
+.floynk-steps li {
+    margin-bottom: 18px;
+    padding-left: 10px;
+    list-style-type: decimal;
+}
+
+.floynk-steps li:last-child {
+    margin-bottom: 0;
+}
+
+.floynk-steps li strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.floynk-steps li p {
+    margin: 0;
+    color: #646970;
+    font-size: 13px;
+}
+
+.floynk-getting-started .button-primary {
+    margin-top: 15px;
+}
+
+/* ==========================================================================
+   Stats & Metrics
+   ========================================================================== */
+
+.floynk-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.floynk-stat {
+    text-align: center;
+    padding: 15px;
+    background: #f6f7f7;
+    border-radius: 4px;
+}
+
+.floynk-stat-value {
+    display: block;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1d2327;
+    margin-bottom: 5px;
+}
+
+.floynk-stat-label {
+    display: block;
+    font-size: 12px;
+    color: #646970;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   Notices & Alerts
+   ========================================================================== */
+
+.floynk-notice {
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.floynk-notice-info {
+    background: #f0f6fc;
+    border-left: 4px solid #72aee6;
+}
+
+.floynk-notice-success {
+    background: #edfaef;
+    border-left: 4px solid #00a32a;
+}
+
+.floynk-notice-warning {
+    background: #fcf9e8;
+    border-left: 4px solid #dba617;
+}
+
+.floynk-notice-error {
+    background: #fcf0f1;
+    border-left: 4px solid #d63638;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media screen and (max-width: 782px) {
+    .floynk-admin-wrap {
+        margin-right: 10px;
+    }
+
+    .floynk-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .floynk-nav-tabs .nav-tab {
+        display: block;
+        margin-bottom: 0;
+        border-bottom: none;
+    }
+
+    .floynk-actions-grid {
+        flex-direction: column;
+    }
+
+    .floynk-actions-grid .button {
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   Loading States
+   ========================================================================== */
+
+.floynk-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.floynk-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #2271b1;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: floynk-spin 1s linear infinite;
+}
+
+@keyframes floynk-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+.floynk-text-muted {
+    color: #646970;
+}
+
+.floynk-text-success {
+    color: #00a32a;
+}
+
+.floynk-text-error {
+    color: #d63638;
+}
+
+.floynk-text-warning {
+    color: #dba617;
+}
+
+.floynk-mt-0 { margin-top: 0; }
+.floynk-mt-1 { margin-top: 10px; }
+.floynk-mt-2 { margin-top: 20px; }
+.floynk-mb-0 { margin-bottom: 0; }
+.floynk-mb-1 { margin-bottom: 10px; }
+.floynk-mb-2 { margin-bottom: 20px; }
+
+.floynk-p-0 { padding: 0; }
+.floynk-p-1 { padding: 10px; }
+.floynk-p-2 { padding: 20px; }
+
+.floynk-flex { display: flex; }
+.floynk-flex-wrap { flex-wrap: wrap; }
+.floynk-items-center { align-items: center; }
+.floynk-justify-between { justify-content: space-between; }
+.floynk-gap-1 { gap: 10px; }
+.floynk-gap-2 { gap: 20px; }
+
+.floynk-hidden { display: none !important; }
+.floynk-visible { display: block !important; }
+
+/* ==========================================================================
+   Buttons & Interactive Elements
+   ========================================================================== */
+
+.floynk-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--floynk-spacing-sm);
+    padding: var(--floynk-spacing-sm) var(--floynk-spacing-md);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    border-radius: var(--floynk-radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all var(--floynk-transition-fast);
+    text-decoration: none;
+}
+
+.floynk-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--floynk-bg-white), 0 0 0 4px var(--floynk-primary);
+}
+
+.floynk-button-primary {
+    background: var(--floynk-primary);
+    color: var(--floynk-bg-white);
+    border-color: var(--floynk-primary);
+}
+
+.floynk-button-primary:hover,
+.floynk-button-primary:focus {
+    background: var(--floynk-primary-hover);
+    border-color: var(--floynk-primary-hover);
+    color: var(--floynk-bg-white);
+}
+
+.floynk-button-secondary {
+    background: var(--floynk-bg-white);
+    color: var(--floynk-primary);
+    border-color: var(--floynk-primary);
+}
+
+.floynk-button-secondary:hover,
+.floynk-button-secondary:focus {
+    background: var(--floynk-info-light);
+    color: var(--floynk-primary-hover);
+}
+
+.floynk-button-success {
+    background: var(--floynk-success);
+    color: var(--floynk-bg-white);
+    border-color: var(--floynk-success);
+}
+
+.floynk-button-danger {
+    background: var(--floynk-error);
+    color: var(--floynk-bg-white);
+    border-color: var(--floynk-error);
+}
+
+.floynk-button:disabled,
+.floynk-button.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.floynk-button .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+/* Small Button Variant */
+.floynk-button-sm {
+    padding: var(--floynk-spacing-xs) var(--floynk-spacing-sm);
+    font-size: 12px;
+}
+
+.floynk-button-sm .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+/* ==========================================================================
+   Form Elements
+   ========================================================================== */
+
+.floynk-form-group {
+    margin-bottom: var(--floynk-spacing-lg);
+}
+
+.floynk-form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--floynk-spacing-sm);
+    color: var(--floynk-text-primary);
+}
+
+.floynk-form-label .required {
+    color: var(--floynk-error);
+}
+
+.floynk-form-input,
+.floynk-form-select,
+.floynk-form-textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: var(--floynk-spacing-sm) var(--floynk-spacing-md);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--floynk-text-primary);
+    background: var(--floynk-bg-white);
+    border: 1px solid var(--floynk-border);
+    border-radius: var(--floynk-radius-md);
+    transition: border-color var(--floynk-transition-fast), box-shadow var(--floynk-transition-fast);
+}
+
+.floynk-form-input:focus,
+.floynk-form-select:focus,
+.floynk-form-textarea:focus {
+    border-color: var(--floynk-primary);
+    box-shadow: 0 0 0 1px var(--floynk-primary);
+    outline: none;
+}
+
+.floynk-form-input:disabled,
+.floynk-form-select:disabled,
+.floynk-form-textarea:disabled {
+    background: var(--floynk-bg-light);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.floynk-form-input.error,
+.floynk-form-select.error,
+.floynk-form-textarea.error {
+    border-color: var(--floynk-error);
+    box-shadow: 0 0 0 1px var(--floynk-error);
+}
+
+.floynk-form-help {
+    display: block;
+    margin-top: var(--floynk-spacing-xs);
+    font-size: 12px;
+    color: var(--floynk-text-secondary);
+}
+
+.floynk-form-error {
+    display: block;
+    margin-top: var(--floynk-spacing-xs);
+    font-size: 12px;
+    color: var(--floynk-error);
+}
+
+/* Checkbox & Radio */
+.floynk-checkbox-group,
+.floynk-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--floynk-spacing-sm);
+}
+
+.floynk-checkbox-label,
+.floynk-radio-label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--floynk-spacing-sm);
+    cursor: pointer;
+}
+
+.floynk-checkbox-label input,
+.floynk-radio-label input {
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   Badges & Status Indicators
+   ========================================================================== */
+
+.floynk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--floynk-spacing-xs);
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    border-radius: var(--floynk-radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.floynk-badge-success {
+    background: var(--floynk-success-light);
+    color: #155724;
+    border: 1px solid var(--floynk-success-border);
+}
+
+.floynk-badge-warning {
+    background: var(--floynk-warning-light);
+    color: #856404;
+    border: 1px solid var(--floynk-warning-border);
+}
+
+.floynk-badge-error {
+    background: var(--floynk-error-light);
+    color: #721c24;
+    border: 1px solid var(--floynk-error-border);
+}
+
+.floynk-badge-info {
+    background: var(--floynk-info-light);
+    color: var(--floynk-primary-dark);
+    border: 1px solid var(--floynk-info);
+}
+
+.floynk-badge-neutral {
+    background: var(--floynk-bg-light);
+    color: var(--floynk-text-secondary);
+    border: 1px solid var(--floynk-border-light);
+}
+
+/* Status Dot */
+.floynk-status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: var(--floynk-spacing-xs);
+}
+
+.floynk-status-dot.success { background: var(--floynk-success); }
+.floynk-status-dot.warning { background: var(--floynk-warning); }
+.floynk-status-dot.error { background: var(--floynk-error); }
+.floynk-status-dot.info { background: var(--floynk-info); }
+.floynk-status-dot.neutral { background: var(--floynk-text-muted); }
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+
+.floynk-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--floynk-bg-white);
+    border: 1px solid var(--floynk-border-light);
+    border-radius: var(--floynk-radius-md);
+}
+
+.floynk-table th,
+.floynk-table td {
+    padding: var(--floynk-spacing-md) var(--floynk-spacing-lg);
+    text-align: left;
+    border-bottom: 1px solid var(--floynk-border-light);
+}
+
+.floynk-table th {
+    background: var(--floynk-bg-light);
+    font-weight: 600;
+    color: var(--floynk-text-primary);
+    font-size: 13px;
+}
+
+.floynk-table tr:last-child td {
+    border-bottom: none;
+}
+
+.floynk-table tr:hover td {
+    background: #f9f9f9;
+}
+
+/* ==========================================================================
+   Progress Indicators
+   ========================================================================== */
+
+.floynk-progress {
+    width: 100%;
+    height: 8px;
+    background: var(--floynk-bg-light);
+    border-radius: var(--floynk-radius-lg);
+    overflow: hidden;
+}
+
+.floynk-progress-bar {
+    height: 100%;
+    background: var(--floynk-primary);
+    border-radius: var(--floynk-radius-lg);
+    transition: width var(--floynk-transition-normal);
+}
+
+.floynk-progress-bar.success { background: var(--floynk-success); }
+.floynk-progress-bar.warning { background: var(--floynk-warning); }
+.floynk-progress-bar.error { background: var(--floynk-error); }
+
+/* ==========================================================================
+   Tooltips
+   ========================================================================== */
+
+.floynk-tooltip {
+    position: relative;
+    cursor: help;
+}
+
+.floynk-tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--floynk-spacing-sm) var(--floynk-spacing-md);
+    background: var(--floynk-text-primary);
+    color: var(--floynk-bg-white);
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.4;
+    white-space: nowrap;
+    border-radius: var(--floynk-radius-sm);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--floynk-transition-fast), visibility var(--floynk-transition-fast);
+    z-index: 1000;
+    margin-bottom: var(--floynk-spacing-sm);
+}
+
+.floynk-tooltip:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==========================================================================
+   Icons
+   ========================================================================== */
+
+.floynk-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.floynk-icon-sm { font-size: 14px; width: 14px; height: 14px; }
+.floynk-icon-md { font-size: 18px; width: 18px; height: 18px; }
+.floynk-icon-lg { font-size: 24px; width: 24px; height: 24px; }
+
+.floynk-icon-success { color: var(--floynk-success); }
+.floynk-icon-warning { color: var(--floynk-warning); }
+.floynk-icon-error { color: var(--floynk-error); }
+.floynk-icon-info { color: var(--floynk-info); }
+
+/* ==========================================================================
+   Empty States
+   ========================================================================== */
+
+.floynk-empty-state {
+    text-align: center;
+    padding: var(--floynk-spacing-xl) var(--floynk-spacing-lg);
+    background: var(--floynk-bg-light);
+    border-radius: var(--floynk-radius-md);
+}
+
+.floynk-empty-state .dashicons {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: var(--floynk-text-muted);
+    margin-bottom: var(--floynk-spacing-md);
+}
+
+.floynk-empty-state h3 {
+    margin: 0 0 var(--floynk-spacing-sm);
+    color: var(--floynk-text-primary);
+}
+
+.floynk-empty-state p {
+    color: var(--floynk-text-secondary);
+    margin: 0 0 var(--floynk-spacing-lg);
+}
+
+/* ==========================================================================
+   Animation Classes
+   ========================================================================== */
+
+.floynk-fade-in {
+    animation: floynkFadeIn var(--floynk-transition-normal);
+}
+
+@keyframes floynkFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.floynk-slide-in {
+    animation: floynkSlideIn var(--floynk-transition-normal);
+}
+
+@keyframes floynkSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+    .floynk-admin-wrap {
+        max-width: none;
+        margin: 0;
+    }
+
+    .floynk-nav-tabs,
+    .floynk-actions-grid,
+    .floynk-button,
+    .floynk-loading::after {
+        display: none !important;
+    }
+
+    .floynk-card {
+        border: 1px solid #ccc;
+        box-shadow: none;
+        page-break-inside: avoid;
+    }
+}
+
+/* Floynk dashboard layout */
+.floynk-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+.floynk-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 20px;
+}
+.floynk-card h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f0f1;
+}
+.floynk-status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    padding: 10px 0;
+}
+.floynk-status-indicator.status-connected { color: #00a32a; }
+.floynk-status-indicator.status-disconnected { color: #d63638; }
+.floynk-status-indicator .dashicons {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+}
+.floynk-actions-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.floynk-actions-grid .button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.floynk-actions-grid .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+.floynk-steps { padding-left: 20px; }
+.floynk-steps li { margin-bottom: 15px; }
+.floynk-steps li strong {
+    display: block;
+    margin-bottom: 5px;
+}
+.floynk-steps li p {
+    margin: 0;
+    color: #646970;
+}
+.floynk-getting-started { grid-column: 1 / -1; }
+.floynk-nav-tabs { margin-bottom: 20px; }
