@@ -3,91 +3,91 @@ Contributors: floynk
 Tags: woocommerce, bol.com, repricer, marketplace, pricing
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Run a Bol.com repricer on your WooCommerce products and manage your Bol.com seller accounts from wp-admin.
+Manage Bol.com repricing and seller accounts from WooCommerce — no separate dashboard required.
 
 == Description ==
 
-**Floynk for WooCommerce** is the official WordPress plugin for the Floynk service (https://www.floynk.com). Floynk is a hosted repricing platform that helps Dutch and Belgian WooCommerce merchants compete on the Bol.com marketplace without juggling spreadsheets or a second dashboard.
+**Floynk for WooCommerce** is an official free plugin from [Floynk](https://www.floynk.com) for Dutch and Belgian merchants who sell on Bol.com through WooCommerce.
 
-This plugin is a thin connector. The repricing engine, competitor price monitoring, and Bol.com API integration all run on Floynk's servers. The plugin gives you a settings screen for your Floynk API key, a Bol.com account wizard, and a per-product repricer control inside wp-admin.
+Everything you need to run the repricer lives in **wp-admin**: connect your store, add Bol.com seller accounts, configure hunt rules, and control prices per product. You work in WordPress — not in a separate Floynk web app.
 
-**You need a Floynk account to use this plugin.** Sign up at https://www.floynk.com/wordpress-plugin. The plugin itself is fully functional; Floynk's hosted service performs the repricing, competitor monitoring, and Bol.com API work on Floynk servers.
+The plugin is **fully functional on its own**. Install it, open **Floynk** in the admin menu, and follow the setup wizard. No trialware, no locked features, no paid tier required to use what you see in the plugin.
 
 = What this plugin does =
 
-* Connects your WooCommerce store to your Floynk account with a single API key
-* Bol.com account wizard: add, verify, list, and remove Bol.com seller accounts without leaving wp-admin
-* Per-product repricer controls on the WooCommerce product edit page (min price, max price, activate/hunt/restore)
-* Optional custom product fields for purchase price, shipping cost, EAN, and brand — enable them from the settings screen if you don't already have another plugin providing them
-* Repricer configuration tab for global hunt behavior, hunt timing, price rounding, and default min/max formulas
+* Bol.com repricer for WooCommerce products — set min/max prices, activate offers, hunt competitor prices, and restore pricing from the product edit screen
+* Bol.com account wizard in wp-admin — add, verify, list, and remove seller accounts without leaving WordPress
+* Repricer settings — global hunt behavior, timing, price rounding, and default min/max formulas
+* Optional product fields for purchase price, shipping cost, EAN, and brand (enable in settings if you do not already have them elsewhere)
+* Onboarding wizard for first-time setup inside wp-admin
 * WooCommerce HPOS (High-Performance Order Storage) compatibility
 * WordPress multisite support
 
-= What this plugin does NOT do =
+= Scope =
 
-* Repricing logic. The actual repricer runs on Floynk's servers. The plugin sends product data and displays results.
-* Direct Bol.com API calls. Your Bol.com credentials are stored on Floynk and used server-side. The plugin never calls Bol.com directly.
-* Payment processing. WooCommerce handles checkout as usual.
-* Store functionality without a Floynk account. You need an account at https://www.floynk.com for the plugin to do anything useful.
+This release is built around **Bol.com repricing and Bol.com account management**. It does not handle WooCommerce checkout, payments, or basic order processing — that stays in WooCommerce and your existing order tools.
 
 == Installation ==
 
-1. Install WooCommerce 7.0 or higher if you don't already have it.
-2. Sign up for a free account at https://www.floynk.com/wordpress-plugin and copy your API key from the Floynk dashboard.
-3. Install the plugin: upload the zip through **Plugins > Add New > Upload Plugin**, or install from the WordPress.org plugin directory.
-4. Activate the plugin.
-5. Navigate to **Floynk** in the wp-admin menu.
-6. Paste your Floynk API key into the **Settings** tab and click **Test Connection**.
-7. Open the **Bol.com** tab and follow the wizard to connect your Bol.com seller account (your Bol.com credentials are stored on Floynk, never in your WordPress database).
-8. Open any product with an EAN in WooCommerce — the Floynk Repricer metabox appears in the sidebar with controls to activate repricing, set min/max prices, and trigger a price hunt.
+1. Install **WooCommerce 7.0** or higher.
+2. Install **Floynk for WooCommerce** from the WordPress.org plugin directory (or upload the zip via **Plugins → Add New → Upload Plugin**).
+3. Activate the plugin.
+4. Go to **Floynk** in the wp-admin menu and complete the setup wizard (store connection, Bol.com accounts, repricer settings).
+5. Open the **Bol.com** tab if you need to add or verify seller accounts.
+6. Edit a WooCommerce product that has an EAN — use the **Floynk Repricer** metabox to activate repricing, set min/max prices, and run a price hunt.
 
 == Frequently Asked Questions ==
 
-= Do I need a Floynk account? =
+= Do I need to use the Floynk website to run this plugin? =
 
-Yes. This plugin is a connector to the Floynk service. Without a Floynk account the plugin cannot reprice anything. You can sign up for a free account at https://www.floynk.com/wordpress-plugin.
+No. Setup and day-to-day repricer work happen in **wp-admin**. Use the Floynk menu, settings, Bol.com wizard, and per-product metabox — that is the product.
 
-= Can I create a Floynk account to start? =
+= Do I need a separate dashboard? =
 
-Yes. You can create a Floynk account at https://www.floynk.com/wordpress-plugin and use this plugin to connect WooCommerce to the hosted Floynk service. The plugin's local features are available to every connected user.
+No. The plugin is standalone: you configure Bol.com accounts, repricer rules, and product-level pricing from WordPress.
 
 = Where are my Bol.com credentials stored? =
 
-On Floynk's servers, not in your WordPress database. The plugin never sees your Bol.com client ID or client secret after you enter them in the Bol.com connection wizard — the wizard submits them directly to the Floynk API over HTTPS.
+Bol.com API credentials are sent over HTTPS when you connect an account in the Bol.com wizard and are stored on Floynk infrastructure used for repricing — not in your WordPress database as plain client secrets.
 
 = Does the plugin phone home? =
 
-The plugin talks to the Floynk API (https://app.floynk.com) on your behalf for repricing, Bol.com account management, and settings. It only contacts Floynk, and only with your explicit consent (you installed it and entered your API key). It does not send anonymous telemetry, open-rate pixels, or tracking beacons. See the **External services** section below for details.
+The plugin communicates with the Floynk API (https://app.floynk.com) for repricing, Bol.com account management, and settings — only after you install the plugin and connect your store. It does not send anonymous telemetry, open-rate pixels, or tracking beacons. See **External services** below.
 
-= Can I self-host the Floynk service? =
+= Does this plugin handle my orders? =
 
-No. Floynk is a hosted SaaS service. If you need on-premise repricing, contact https://www.floynk.com/contact to discuss enterprise options.
+No. It focuses on Bol.com **repricing** and **seller account** setup. WooCommerce continues to handle orders, checkout, and payments. The plugin does not take over basic order processing.
 
 = What happens if I deactivate the plugin? =
 
-Your WooCommerce store keeps working as usual. The plugin stops repricing. Your Floynk account and any Bol.com integrations continue to exist on Floynk's servers — deactivating the plugin does not delete your Floynk data. To delete your Floynk account, log in at https://app.floynk.com/account and use the account deletion flow there.
+Your WooCommerce store keeps working normally. Repricing stops. Bol.com account data held for the service is not deleted automatically when you deactivate — remove accounts in the plugin or contact Floynk support if you want data removed.
 
 = Is this plugin GDPR compliant? =
 
-The plugin is a connector; Floynk (the service) handles personal data on your behalf as a processor. Review Floynk's Privacy Policy at https://www.floynk.com/privacy to understand what data is stored and for how long. No plugin can provide 100% compliance on its own — you remain the data controller for your WooCommerce store.
+Floynk processes data related to repricing and marketplace accounts on your behalf when the plugin is connected. Review [Floynk's Privacy Policy](https://www.floynk.com/privacy). You remain the data controller for your WooCommerce store.
 
 = I'm a Floynk developer. How do I point the plugin at a dev backend? =
 
-Add `define('FLOYNK_ENVIRONMENT', 'development');` and optionally `define('FLOYNK_API_URL', 'http://localhost:8000/api');` to your `wp-config.php`. By default the plugin always talks to the production Floynk API.
+Add `define('FLOYNK_ENVIRONMENT', 'development');` and optionally `define('FLOYNK_API_URL', 'http://localhost:8000/api');` to your `wp-config.php`. By default the plugin uses the production Floynk API.
 
 == Screenshots ==
 
-1. The main Floynk settings tab where you paste your API key and test the connection.
-2. The Bol.com connection wizard — verify credentials and activate seller accounts without leaving wp-admin.
-3. Per-product Floynk Repricer metabox with min/max prices, activate/hunt/restore controls.
-4. The Repricer configuration tab with hunt behavior, timing, rounding, and default price formulas.
+1. Floynk settings — connect your store and test the connection from wp-admin.
+2. Bol.com wizard — add and verify seller accounts without leaving WordPress.
+3. Per-product repricer metabox — min/max prices, activate, hunt, and restore.
+4. Repricer settings — hunt behavior, timing, rounding, and default formulas.
 
 == Changelog ==
+
+= 1.0.2 =
+* Updated plugin directory listing copy (description, FAQ, installation).
+* Ship Dutch (nl_NL) translations in the plugin package.
+* Added production banners and icons on wordpress.org.
 
 = 1.0.1 =
 * Scope: the WordPress.org release is focused on the Bol.com repricer and Bol.com account management.
@@ -109,6 +109,9 @@ Add `define('FLOYNK_ENVIRONMENT', 'development');` and optionally `define('FLOYN
 
 == Upgrade Notice ==
 
+= 1.0.2 =
+Documentation and translation update. No required action after upgrading.
+
 = 1.0.1 =
 Compliance release: narrows the plugin scope to the Bol.com repricer and Bol.com account management, removes account-level gating, moves inline JS/CSS to enqueued assets, and cleans up translation handling per WordPress.org guidelines.
 
@@ -121,29 +124,28 @@ This plugin connects to the following third-party services. By using this plugin
 
 **Floynk API (https://app.floynk.com)**
 
-* **What it is:** Floynk is a hosted e-commerce platform operated by Floynk B.V. It handles product synchronization, order aggregation, and Bol.com repricing on your behalf.
-* **When data is sent:** Every time the plugin runs a sync, validates your API key, fetches settings, updates min/max prices, or connects to Bol.com. These calls happen when you explicitly click a button in the plugin settings, when a scheduled sync runs, or when a WooCommerce hook fires (new order, product updated, stock change).
+* **What it is:** Hosted repricing and Bol.com account services operated by Floynk B.V., used when you connect the plugin and manage repricers from wp-admin.
+* **When data is sent:** When you connect your store, save settings, update min/max prices, run a hunt, or manage Bol.com accounts — typically when you use Floynk screens in wp-admin or when repricing runs for active products.
 * **What data is sent:**
-  * Your Floynk API key (as an Authorization header)
-  * WordPress site URL and name (for display in your Floynk dashboard)
-  * WooCommerce product data (SKU, EAN, name, price, stock, categories — whatever you have configured in WooCommerce)
-  * WooCommerce order data (order ID, line items, fulfillment status, shipping address — for marketplace orders)
-  * Plugin version, WordPress version, PHP version, and WooCommerce version (for compatibility and debugging)
+  * Connection credentials for your store (as an Authorization header)
+  * WordPress site URL and name
+  * WooCommerce product data needed for repricing (for example SKU, EAN, name, price, stock)
+  * Repricer settings and price bounds you configure in the plugin
+  * Plugin, WordPress, PHP, and WooCommerce versions (for compatibility)
 * **Terms of Use:** https://www.floynk.com/terms
 * **Privacy Policy:** https://www.floynk.com/privacy
 
 **Bol.com (https://www.bol.com) — indirect, via Floynk**
 
-This plugin never calls Bol.com directly. When you connect a Bol.com account through the plugin's Bol.com wizard, your Bol.com client ID and client secret are sent over HTTPS to the Floynk API and stored securely on Floynk's servers. The Floynk service then uses those credentials server-side to call the Bol.com Retailer API for offer management, order retrieval, and repricing on your behalf.
+The plugin does not call Bol.com directly. When you connect a seller account in the Bol.com wizard, credentials are sent over HTTPS to the Floynk API and used server-side for offer management and repricing.
 
-* **What data Bol.com sees (via Floynk):** Offer data (EAN, price, stock, condition, delivery time), order fulfillment updates (shipping, tracking), and whatever else the Bol.com Retailer API requires for normal marketplace operations.
 * **Bol.com API documentation:** https://developers.bol.com/
 * **Bol.com Terms of Use for Partners:** https://partnerplatform.bol.com/
 
 == Privacy ==
 
-This plugin does not set any cookies, does not track visitors, does not load third-party scripts on your front-end, and does not collect anonymous analytics. All network activity is limited to the Floynk API, only on your behalf, only with data you have explicitly asked the plugin to sync.
+This plugin does not set cookies on your storefront, does not track site visitors, and does not load third-party scripts on the public site. Admin requests related to repricing and Bol.com accounts go to the Floynk API after you connect the plugin.
 
 == Source code ==
 
-The plugin is developed in a monorepo alongside the Floynk backend. The source shipped to WordPress.org is the authoritative distribution.
+Source for this plugin is maintained at https://github.com/digitxbv/floynk-wordpress-plugin-free. The copy on WordPress.org is the distribution users install from the plugin directory.
