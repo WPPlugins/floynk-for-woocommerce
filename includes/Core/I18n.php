@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * I18n Class
  *
- * Defines the plugin text domain for internationalization.
+ * Defines the plugin text domain and loads bundled translation files.
  * All translatable strings in the plugin use the 'floynk-for-woocommerce' text domain.
  *
  * @since 1.0.0
@@ -52,7 +52,7 @@ class I18n {
     private static $instance = null;
 
     /**
-     * Whether the text domain setup hook has run.
+     * Whether the plugin text domain has been loaded.
      *
      * @since 1.0.0
      * @var bool
@@ -111,10 +111,12 @@ class I18n {
     }
 
     /**
-     * Mark the plugin text domain as ready for translation.
+     * Load the plugin text domain for translation.
      *
-     * WordPress.org-hosted plugins on modern WordPress versions have their
-     * translations loaded automatically when needed.
+     * Bundled MO files in languages/ are not picked up automatically. Even for
+     * WordPress.org plugins, translate.wordpress.org language packs only appear
+     * after GlotPress imports — until then load_plugin_textdomain() is required
+     * so the shipped nl_NL file is used at runtime.
      *
      * @since 1.0.0
      */
@@ -123,10 +125,17 @@ class I18n {
             return;
         }
 
+        // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Required for bundled MO lookup alongside wp.org language packs.
+        load_plugin_textdomain(
+            self::TEXT_DOMAIN,
+            false,
+            dirname( plugin_basename( FLOYNK_PLUGIN_FILE ) ) . self::LANGUAGES_DIR
+        );
+
         $this->loaded = true;
 
         /**
-         * Fires after the plugin text domain setup hook has run.
+         * Fires after the plugin text domain is loaded.
          *
          * @since 1.0.0
          *
@@ -169,7 +178,7 @@ class I18n {
      * Get the relative path to the languages directory.
      *
      * @since 1.0.0
-     * @return string Relative path to the languages directory.
+     * @return string Relative path suitable for load_plugin_textdomain().
      */
     public static function get_languages_dir(): string {
         return dirname( FLOYNK_PLUGIN_BASENAME ) . self::LANGUAGES_DIR;

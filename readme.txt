@@ -3,7 +3,7 @@ Contributors: floynk
 Tags: woocommerce, bol.com, repricer, marketplace, pricing
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -84,6 +84,10 @@ Add `define('FLOYNK_ENVIRONMENT', 'development');` and optionally `define('FLOYN
 
 == Changelog ==
 
+= 1.0.3 =
+* Fixed: restore load_plugin_textdomain() so bundled Dutch (nl_NL) translations load at runtime.
+* Added bin/wporg-import-dutch-translations.sh helper for manual GlotPress import.
+
 = 1.0.2 =
 * Updated plugin directory listing copy (description, FAQ, installation).
 * Ship Dutch (nl_NL) translations in the plugin package.
@@ -108,6 +112,9 @@ Add `define('FLOYNK_ENVIRONMENT', 'development');` and optionally `define('FLOYN
 * WordPress multisite support.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Fixes Dutch translations not loading in wp-admin. No database or settings changes.
 
 = 1.0.2 =
 Documentation and translation update. No required action after upgrading.

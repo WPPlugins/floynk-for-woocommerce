@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'floynk/woocommerce-integration',
-        'pretty_version' => '1.0.2',
-        'version' => '1.0.2.0',
-        'reference' => '4c6d17ae8c00c597b27246247d0b94a9e42da558',
+        'pretty_version' => '1.0.3',
+        'version' => '1.0.3.0',
+        'reference' => 'cc61c5928f058e957aed94c0bdbe221159858965',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'floynk/woocommerce-integration' => array(
-            'pretty_version' => '1.0.2',
-            'version' => '1.0.2.0',
-            'reference' => '4c6d17ae8c00c597b27246247d0b94a9e42da558',
+            'pretty_version' => '1.0.3',
+            'version' => '1.0.3.0',
+            'reference' => 'cc61c5928f058e957aed94c0bdbe221159858965',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
