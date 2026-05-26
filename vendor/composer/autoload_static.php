@@ -33,6 +33,7 @@ class ComposerStaticInit2d150431f74f28497f89310d490e63d1
         'Floynk\\Core\\Admin\\BolComPage' => __DIR__ . '/../..' . '/includes/Core/Admin/BolComPage.php',
         'Floynk\\Core\\Admin\\ConnectionStatusWidget' => __DIR__ . '/../..' . '/includes/Core/Admin/ConnectionStatusWidget.php',
         'Floynk\\Core\\Admin\\OnboardingPage' => __DIR__ . '/../..' . '/includes/Core/Admin/OnboardingPage.php',
+        'Floynk\\Core\\Admin\\OnboardingRecoveryPanel' => __DIR__ . '/../..' . '/includes/Core/Admin/OnboardingRecoveryPanel.php',
         'Floynk\\Core\\Admin\\Settings' => __DIR__ . '/../..' . '/includes/Core/Admin/Settings.php',
         'Floynk\\Core\\Admin\\SettingsRegistry' => __DIR__ . '/../..' . '/includes/Core/Admin/SettingsRegistry.php',
         'Floynk\\Core\\Admin\\WooCommerceUI' => __DIR__ . '/../..' . '/includes/Core/Admin/WooCommerceUI.php',
@@ -54,6 +55,8 @@ class ComposerStaticInit2d150431f74f28497f89310d490e63d1
         'Floynk\\Core\\Security\\Encryption' => __DIR__ . '/../..' . '/includes/Core/Security/Encryption.php',
         'Floynk\\Core\\Security\\InputSanitizer' => __DIR__ . '/../..' . '/includes/Core/Security/InputSanitizer.php',
         'Floynk\\Core\\Upgrader' => __DIR__ . '/../..' . '/includes/Core/Upgrader.php',
+        'Floynk\\Services\\AccountDeletionI18n' => __DIR__ . '/../..' . '/includes/Services/AccountDeletionI18n.php',
+        'Floynk\\Services\\AccountDeletionService' => __DIR__ . '/../..' . '/includes/Services/AccountDeletionService.php',
         'Floynk\\Services\\ConnectionTestService' => __DIR__ . '/../..' . '/includes/Services/ConnectionTestService.php',
         'Floynk\\Services\\ProductSyncService' => __DIR__ . '/../..' . '/includes/Services/ProductSyncService.php',
     );

@@ -52,6 +52,9 @@ function floynk_uninstall_single_site() {
         'floynk_token_salt',
         'floynk_requirement_errors',
         'floynk_onboarding_state',
+        'floynk_plan_level',
+        'floynk_api_key',
+        'floynk_store_name',
     ];
 
     foreach ($options as $option) {

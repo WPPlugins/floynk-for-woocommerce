@@ -131,11 +131,38 @@
                 setTimeout(function () { showStep('bolcom'); }, 600);
             } else {
                 var message = (response && response.data && response.data.message) || '';
+                var code = (response && response.data && response.data.code) || '';
                 renderResult($result, message || (i18n.networkError || 'Network error.'), 'error');
+
+                if (code === 'site_already_registered') {
+                    $('#floynk-onboarding-recovery').slideDown(200);
+                }
             }
         }).fail(function () {
             restore();
             renderResult($result, i18n.networkError || 'Network error.', 'error');
+        });
+    });
+
+    // 409 recovery: delete orphaned Level 2 account with pasted API key.
+    $(document).on('click', '#floynk-onboarding-delete-account', function (e) {
+        e.preventDefault();
+
+        if (typeof window.floynkRunAccountDeletion !== 'function') {
+            return;
+        }
+
+        window.floynkRunAccountDeletion({
+            getApiKey: function () {
+                return $('#floynk-onboarding-recovery-key').val().trim();
+            },
+            $btn: $(this),
+            $result: $('#floynk-onboarding-recovery-result'),
+            reloadOnSuccess: false,
+            onSuccess: function () {
+                $('#floynk-onboarding-recovery').slideUp(200);
+                $('#floynk-onboarding-create-result').empty();
+            }
         });
     });
 

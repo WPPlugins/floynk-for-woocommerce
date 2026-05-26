@@ -3,20 +3,30 @@ Contributors: floynk
 Tags: woocommerce, bol.com, repricer, marketplace, pricing
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Manage Bol.com repricing and seller accounts from WooCommerce — no separate dashboard required.
+Free Bol.com repricer for WooCommerce in wp-admin. Same engine as paid Floynk, with clear starter limits.
 
 == Description ==
 
-**Floynk for WooCommerce** is an official free plugin from [Floynk](https://www.floynk.com) for Dutch and Belgian merchants who sell on Bol.com through WooCommerce.
+**Floynk for WooCommerce** is the official **free** plugin from [Floynk](https://www.floynk.com) for Dutch and Belgian merchants who sell on Bol.com through WooCommerce.
 
-Everything you need to run the repricer lives in **wp-admin**: connect your store, add Bol.com seller accounts, configure hunt rules, and control prices per product. You work in WordPress — not in a separate Floynk web app.
+It uses the **same repricer engine as paid Floynk**, but is capped for starters: you manage everything inside **WordPress**, not in the Floynk web app. Install it, open **Floynk** in the admin menu, and follow the setup wizard. Every screen in the plugin is available without a license check or trial countdown — limits are enforced by your free Floynk account on the server, not by hiding features in the plugin.
 
-The plugin is **fully functional on its own**. Install it, open **Floynk** in the admin menu, and follow the setup wizard. No trialware, no locked features, no paid tier required to use what you see in the plugin.
+= Free plugin — limits =
+
+This plugin is fully functional on its own, with these limits on the free Floynk account it creates or connects to:
+
+* **500 products max with repricing turned on** — you can import more offers, but only 500 can be active at once
+* **"Hunt now" / manual price check = once per minute per product** — automatic background repricing is not affected
+* **No Floynk web app** — no login at [app.floynk.com](https://app.floynk.com); no orders, stock sync, or multi-channel dashboard
+* **Bol.com connect in WordPress only** — one WordPress site and one Bol.com seller account per free account
+* **Uninstall + delete account = all data gone** — repricers, imports, and settings are permanently removed from Floynk when you delete the account from plugin settings
+
+Need more than 500 active products, multiple Bol.com accounts, or the full Floynk platform? See [Floynk Repricer](https://www.floynk.com) to upgrade — paid plans use the same repricer engine with higher limits and access to the Floynk app.
 
 = What this plugin does =
 
@@ -45,7 +55,26 @@ This release is built around **Bol.com repricing and Bol.com account management*
 
 = Do I need to use the Floynk website to run this plugin? =
 
-No. Setup and day-to-day repricer work happen in **wp-admin**. Use the Floynk menu, settings, Bol.com wizard, and per-product metabox — that is the product.
+No. Setup and day-to-day repricer work happen entirely in **wp-admin**. You do not need to log in to the Floynk web app. The plugin talks to the Floynk API in the background for repricing and Bol.com account management.
+
+= What are the limits of the free plugin? =
+
+The free account created or connected by this plugin includes:
+
+* Up to **500 products with repricing active** at the same time (you can import more, but only 500 can be on)
+* **One manual "hunt now" per product per minute** — background automatic repricing is unaffected
+* **One WordPress site and one Bol.com seller account** per free account
+* **No Floynk web app** — no orders, stock sync, or multi-channel dashboard at app.floynk.com
+
+See **Free plugin — limits** in the description above for the full list.
+
+= Can I use the Floynk web app with this plugin? =
+
+Not on the free tier. This plugin is WordPress-only: you connect Bol.com, configure repricers, and manage prices from wp-admin. The Floynk web app (orders, stock sync, multi-channel tools) is part of paid Floynk plans at [floynk.com](https://www.floynk.com).
+
+= How do I get more than 500 active products? =
+
+Upgrade to a paid Floynk plan at [floynk.com](https://www.floynk.com). Paid plans use the same repricer engine with higher product limits and access to the full Floynk platform. Connect your paid account by pasting its API key in plugin settings — do not create a new free account.
 
 = Do I need a separate dashboard? =
 
@@ -65,7 +94,11 @@ No. It focuses on Bol.com **repricing** and **seller account** setup. WooCommerc
 
 = What happens if I deactivate the plugin? =
 
-Your WooCommerce store keeps working normally. Repricing stops. Bol.com account data held for the service is not deleted automatically when you deactivate — remove accounts in the plugin or contact Floynk support if you want data removed.
+Your WooCommerce store keeps working normally. Repricing stops. Your Floynk account and repricer data remain on Floynk servers until you remove them.
+
+= What happens if I uninstall and delete my Floynk account? =
+
+If you use **Delete Floynk account** in plugin settings before uninstalling, your free Floynk account and all repricer data, Bol.com imports, and settings on Floynk servers are **permanently deleted**. This cannot be undone. Disconnecting only removes the API key from WordPress and leaves your Floynk account intact.
 
 = Is this plugin GDPR compliant? =
 
@@ -77,12 +110,17 @@ Add `define('FLOYNK_ENVIRONMENT', 'development');` and optionally `define('FLOYN
 
 == Screenshots ==
 
-1. Floynk settings — connect your store and test the connection from wp-admin.
-2. Bol.com wizard — add and verify seller accounts without leaving WordPress.
-3. Per-product repricer metabox — min/max prices, activate, hunt, and restore.
-4. Repricer settings — hunt behavior, timing, rounding, and default formulas.
+1. Setup wizard — connect your Floynk account in one click or paste an existing API key.
+2. Bol.com wizard — add and verify seller credentials without leaving WordPress.
+3. Repricer settings — hunt behavior, timing, rounding, and default price formulas.
+4. Product list — buy box status, current price, and repricer on/off at a glance.
+5. Per-product metabox — min/max prices, activate, hunt now, and restore.
 
 == Changelog ==
+
+= 1.0.4 =
+* Clarified free-tier product limits, onboarding/account-deletion behavior, and FAQ copy for the WordPress.org listing.
+* Added explicit guidance that disconnect is local-only while delete account removes Floynk-side data permanently.
 
 = 1.0.3 =
 * Fixed: restore load_plugin_textdomain() so bundled Dutch (nl_NL) translations load at runtime.
@@ -112,6 +150,9 @@ Add `define('FLOYNK_ENVIRONMENT', 'development');` and optionally `define('FLOYN
 * WordPress multisite support.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Readme and listing clarity release for free-tier limits and account deletion behavior. No database changes.
 
 = 1.0.3 =
 Fixes Dutch translations not loading in wp-admin. No database or settings changes.

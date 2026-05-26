@@ -747,13 +747,20 @@ class Settings {
         </button>
         <?php if ( ! empty( $api_key ) ) : ?>
         <button type="button" id="floynk-disconnect" class="button" style="margin-left: 5px; color: #d63638; border-color: #d63638;">
-            <?php esc_html_e( 'Disconnect', 'floynk-for-woocommerce' ); ?>
+            <?php esc_html_e( 'Disconnect (remove API key from WordPress only)', 'floynk-for-woocommerce' ); ?>
+        </button>
+        <button type="button" id="floynk-delete-account" class="button" style="margin-left: 5px; color: #d63638; border-color: #d63638;">
+            <?php esc_html_e( 'Delete Floynk account (removes data on Floynk servers)', 'floynk-for-woocommerce' ); ?>
         </button>
         <?php endif; ?>
         <span id="floynk-test-result" style="margin-left: 10px;"></span>
+        <span id="floynk-delete-account-result" style="margin-left: 10px;"></span>
 
         <p class="description" style="margin-top: 10px;">
             <?php esc_html_e('You can find your API Key in your Floynk account settings.', 'floynk-for-woocommerce'); ?>
+        </p>
+        <p class="description">
+            <?php esc_html_e( 'Disconnect only removes the API key from WordPress. Delete Floynk account permanently removes your free Floynk account and all repricer/Bol.com data on Floynk servers (Level 2 only).', 'floynk-for-woocommerce' ); ?>
         </p>
         <?php
     }
@@ -1200,8 +1207,9 @@ class Settings {
         $settings['floynk_api_key'] = '';
         update_option( $this->option_group, $settings );
 
-        // Clear connection status
+        // Clear connection status and cached plan level (local unlink only).
         delete_option( $this->connection_status_option );
+        \Floynk\Services\AccountDeletionService::clear_plan_level();
 
         if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
             // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
@@ -1209,7 +1217,7 @@ class Settings {
         }
 
         wp_send_json_success( [
-            'message' => __( 'Disconnected from Floynk.', 'floynk-for-woocommerce' ),
+            'message' => __( 'Disconnected from Floynk. Your Floynk account still exists on Floynk servers.', 'floynk-for-woocommerce' ),
         ] );
     }
 

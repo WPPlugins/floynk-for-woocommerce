@@ -14,6 +14,7 @@ return array(
     'Floynk\\Core\\Admin\\BolComPage' => $baseDir . '/includes/Core/Admin/BolComPage.php',
     'Floynk\\Core\\Admin\\ConnectionStatusWidget' => $baseDir . '/includes/Core/Admin/ConnectionStatusWidget.php',
     'Floynk\\Core\\Admin\\OnboardingPage' => $baseDir . '/includes/Core/Admin/OnboardingPage.php',
+    'Floynk\\Core\\Admin\\OnboardingRecoveryPanel' => $baseDir . '/includes/Core/Admin/OnboardingRecoveryPanel.php',
     'Floynk\\Core\\Admin\\Settings' => $baseDir . '/includes/Core/Admin/Settings.php',
     'Floynk\\Core\\Admin\\SettingsRegistry' => $baseDir . '/includes/Core/Admin/SettingsRegistry.php',
     'Floynk\\Core\\Admin\\WooCommerceUI' => $baseDir . '/includes/Core/Admin/WooCommerceUI.php',
@@ -35,6 +36,8 @@ return array(
     'Floynk\\Core\\Security\\Encryption' => $baseDir . '/includes/Core/Security/Encryption.php',
     'Floynk\\Core\\Security\\InputSanitizer' => $baseDir . '/includes/Core/Security/InputSanitizer.php',
     'Floynk\\Core\\Upgrader' => $baseDir . '/includes/Core/Upgrader.php',
+    'Floynk\\Services\\AccountDeletionI18n' => $baseDir . '/includes/Services/AccountDeletionI18n.php',
+    'Floynk\\Services\\AccountDeletionService' => $baseDir . '/includes/Services/AccountDeletionService.php',
     'Floynk\\Services\\ConnectionTestService' => $baseDir . '/includes/Services/ConnectionTestService.php',
     'Floynk\\Services\\ProductSyncService' => $baseDir . '/includes/Services/ProductSyncService.php',
 );

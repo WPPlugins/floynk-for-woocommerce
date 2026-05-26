@@ -991,26 +991,3 @@
     display: none;
 }
 
-/* ==========================================================================
-   Dark Mode Support (WordPress Admin Dark Mode)
-   ========================================================================== */
-
-@media (prefers-color-scheme: dark) {
-    .admin-color-modern .floynk-settings-section {
-        /* Dark mode styles will be applied via WordPress admin colors */
-    }
-
-    .admin-color-modern .floynk-connection-status-widget {
-        background: #1d2327;
-        border-color: #3c434a;
-    }
-
-    .admin-color-modern .floynk-status-details {
-        background: #2c3338;
-    }
-
-    .admin-color-modern .floynk-status-timestamp {
-        background: #2c3338;
-        color: #a7aaad;
-    }
-}

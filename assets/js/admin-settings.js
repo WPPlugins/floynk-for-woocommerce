@@ -371,6 +371,7 @@
 
     /**
      * Disconnect button handler — POSTs to wp-admin-ajax, reloads on success.
+     * Local-only: does not call DELETE /plugin/deregister/.
      */
     $(function() {
         $(document).on('click', '#floynk-disconnect', function(e) {
@@ -403,6 +404,28 @@
                 error: function() {
                     $btn.prop('disabled', false).text(originalText);
                 }
+            });
+        });
+    });
+
+    /**
+     * Delete Floynk account — uses shared admin-account-deletion.js.
+     */
+    $(function() {
+        $(document).on('click', '#floynk-delete-account', function(e) {
+            e.preventDefault();
+
+            if (typeof window.floynkRunAccountDeletion !== 'function') {
+                return;
+            }
+
+            window.floynkRunAccountDeletion({
+                getApiKey: function() {
+                    return $('#floynk_api_key').val() ? $('#floynk_api_key').val().trim() : '';
+                },
+                $btn: $(this),
+                $result: $('#floynk-delete-account-result'),
+                reloadOnSuccess: true
             });
         });
     });

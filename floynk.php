@@ -11,7 +11,7 @@
  * Plugin Name:       Floynk for WooCommerce
  * Plugin URI:        https://www.floynk.com/wordpress-plugin
  * Description:       Bol.com repricer and seller accounts for WooCommerce — manage everything from wp-admin.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Requires at least: 6.2
  * Tested up to:      7.0
  * Requires PHP:      8.2
@@ -45,7 +45,7 @@ if (!defined('WPINC')) {
  */
 
 // Plugin version - increment on each release
-define('FLOYNK_VERSION', '1.0.3');
+define('FLOYNK_VERSION', '1.0.4');
 
 // Plugin database version - increment when database schema changes
 define('FLOYNK_DB_VERSION', '1.0.0');
@@ -409,6 +409,9 @@ if (!function_exists('floynk_init')) {
             // Initialize authentication components
             new \Floynk\Core\Auth\Authentication();
             new \Floynk\Core\Auth\TokenManager();
+
+            // Account deletion AJAX + local cleanup (Settings + onboarding).
+            \Floynk\Services\AccountDeletionService::register_hooks();
 
             // Initialize REST API Controllers
             new \Floynk\Core\Api\ProductsController();

@@ -153,6 +153,11 @@ class ConnectionTestService {
         $account_info = $auth_check['account_info'] ?? null;
         $result['account_info'] = $account_info;
 
+        // Cache plan level for deactivation branching and delete-account UX.
+        if ( is_array( $account_info ) && isset( $account_info['plan_level'] ) ) {
+            AccountDeletionService::persist_plan_level( (int) $account_info['plan_level'] );
+        }
+
         // Step 5: Check for service notices.
         $warnings = $this->check_for_warnings( $account_info );
         $result['details']['warnings'] = $warnings;

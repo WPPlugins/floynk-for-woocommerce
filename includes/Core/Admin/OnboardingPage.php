@@ -25,6 +25,8 @@ namespace Floynk\Core\Admin;
 
 use Floynk\Core\Api\ApiClient;
 use Floynk\Core\Capabilities;
+use Floynk\Services\AccountDeletionI18n;
+use Floynk\Services\AccountDeletionService;
 use Floynk\Services\ConnectionTestService;
 
 // Exit if accessed directly.
@@ -325,11 +327,25 @@ class OnboardingPage {
 		);
 
 		wp_enqueue_script(
+			'floynk-admin-account-deletion',
+			$plugin_url . 'assets/js/admin-account-deletion.js',
+			[ 'jquery' ],
+			$this->asset_version( 'js/admin-account-deletion.js', $version ),
+			true
+		);
+
+		wp_enqueue_script(
 			'floynk-admin-onboarding',
 			$plugin_url . 'assets/js/admin-onboarding.js',
-			[ 'jquery' ],
+			[ 'jquery', 'floynk-admin-account-deletion' ],
 			$this->asset_version( 'js/admin-onboarding.js', $version ),
 			true
+		);
+
+		wp_localize_script(
+			'floynk-admin-account-deletion',
+			'floynkAccountDeletion',
+			AccountDeletionI18n::get_script_localization()
 		);
 
 		wp_localize_script(
@@ -339,11 +355,12 @@ class OnboardingPage {
 				'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
 				'nonce'        => wp_create_nonce( self::NONCE_ACTION ),
 				'bolcomNonce'  => wp_create_nonce( BolComPage::NONCE_ACTION ),
-				'settingsNonce'=> wp_create_nonce( 'floynk_settings_nonce' ),
 				'dashboardUrl' => AdminMenu::get_dashboard_url(),
 				'settingsUrl'  => AdminMenu::get_settings_url(),
 				'currentStep'  => self::get_current_step(),
 				'i18n'         => [
+					'creating'         => __( 'Creating account...', 'floynk-for-woocommerce' ),
+					'saved'            => __( 'Connected!', 'floynk-for-woocommerce' ),
 					'verifying'        => __( 'Verifying credentials...', 'floynk-for-woocommerce' ),
 					'saving'           => __( 'Saving...', 'floynk-for-woocommerce' ),
 					'applying'         => __( 'Applying strategy...', 'floynk-for-woocommerce' ),
@@ -519,6 +536,8 @@ class OnboardingPage {
 					</button>
 					<p class="floynk-onboarding__result" id="floynk-onboarding-create-result"></p>
 				</div>
+
+				<?php OnboardingRecoveryPanel::render(); ?>
 
 				<div class="floynk-onboarding__choice">
 					<h3><?php esc_html_e( 'I already have an API key', 'floynk-for-woocommerce' ); ?></h3>
@@ -869,9 +888,16 @@ class OnboardingPage {
 				?? __( 'Registration failed. Please try again.', 'floynk-for-woocommerce' );
 
 			if ( isset( $result['status_code'] ) && 409 === (int) $result['status_code'] ) {
-				$error = isset( $result['data']['detail'] )
-					? $result['data']['detail']
-					: __( 'A Floynk account already exists for this site.', 'floynk-for-woocommerce' );
+				$error_code = isset( $result['data']['code'] ) ? sanitize_key( $result['data']['code'] ) : 'site_already_registered';
+				$error      = __( 'A Floynk account already exists for this site.', 'floynk-for-woocommerce' );
+
+				wp_send_json_error(
+					[
+						'message'  => $error,
+						'code'     => $error_code,
+						'site_url' => home_url(),
+					]
+				);
 			}
 
 			wp_send_json_error( [ 'message' => $error ] );
@@ -882,6 +908,10 @@ class OnboardingPage {
 			wp_send_json_error( [
 				'message' => __( 'Registration succeeded but no API key was returned.', 'floynk-for-woocommerce' ),
 			] );
+		}
+
+		if ( isset( $result['data']['plan_level'] ) ) {
+			AccountDeletionService::persist_plan_level( (int) $result['data']['plan_level'] );
 		}
 
 		// Persist the key.

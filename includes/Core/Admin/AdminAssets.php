@@ -11,6 +11,8 @@
 
 namespace Floynk\Core\Admin;
 
+use Floynk\Services\AccountDeletionI18n;
+
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -56,6 +58,7 @@ class AdminAssets {
         'admin'            => 'floynk-admin',
         'admin-notices'    => 'floynk-admin-notices',
         'admin-settings'   => 'floynk-admin-settings',
+        'admin-account-deletion' => 'floynk-admin-account-deletion',
         'admin-product'    => 'floynk-admin-product',
         'admin-wc'         => 'floynk-admin-wc',
         'admin-bolcom'     => 'floynk-admin-bolcom',
@@ -273,11 +276,21 @@ class AdminAssets {
         );
         $this->registered_scripts[] = self::HANDLES['admin-notices'];
 
+        // Shared account deletion script (Settings + onboarding recovery).
+        wp_register_script(
+            self::HANDLES['admin-account-deletion'],
+            $this->get_asset_url( 'js/admin-account-deletion.js' ),
+            [ 'jquery' ],
+            $this->get_asset_version( 'js/admin-account-deletion.js' ),
+            true
+        );
+        $this->registered_scripts[] = self::HANDLES['admin-account-deletion'];
+
         // Settings page script
         wp_register_script(
             self::HANDLES['admin-settings'],
             $this->get_asset_url( 'js/admin-settings.js' ),
-            [ 'jquery' ],
+            [ 'jquery', self::HANDLES['admin-account-deletion'] ],
             $this->get_asset_version( 'js/admin-settings.js' ),
             true // Load in footer
         );
@@ -394,7 +407,14 @@ class AdminAssets {
      */
     public function enqueue_settings_assets(): void {
         wp_enqueue_style( self::HANDLES['admin-settings'] );
+        wp_enqueue_script( self::HANDLES['admin-account-deletion'] );
         wp_enqueue_script( self::HANDLES['admin-settings'] );
+
+        wp_localize_script(
+            self::HANDLES['admin-account-deletion'],
+            'floynkAccountDeletion',
+            AccountDeletionI18n::get_script_localization()
+        );
 
         // Localize settings script with AJAX data
         $this->localize_settings_script();
@@ -625,8 +645,8 @@ class AdminAssets {
             'saving'              => __( 'Saving...', 'floynk-for-woocommerce' ),
             'saved'               => __( 'Settings saved.', 'floynk-for-woocommerce' ),
             'saveError'           => __( 'Failed to save settings.', 'floynk-for-woocommerce' ),
-            'confirmDisconnect'   => __( 'Are you sure you want to disconnect? This will remove your API key and all connection data.', 'floynk-for-woocommerce' ),
-            'disconnect'          => __( 'Disconnect', 'floynk-for-woocommerce' ),
+            'confirmDisconnect'   => __( 'Disconnect only removes the API key from WordPress. Your Floynk account will remain on Floynk servers. Continue?', 'floynk-for-woocommerce' ),
+            'disconnect'          => __( 'Disconnect (remove API key from WordPress only)', 'floynk-for-woocommerce' ),
             'disconnecting'       => __( 'Disconnecting...', 'floynk-for-woocommerce' ),
         ];
     }

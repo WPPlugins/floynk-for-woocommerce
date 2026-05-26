@@ -267,6 +267,7 @@ class Constants {
         'connection_status'  => 'floynk_connection_status',
         'site_token'         => 'floynk_site_token',
         'api_key'            => 'floynk_api_key',
+        'plan_level'         => 'floynk_plan_level',
         'requirement_errors' => 'floynk_requirement_errors',
         'last_sync'          => 'floynk_last_sync',
     ];
