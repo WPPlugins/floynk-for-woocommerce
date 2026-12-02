@@ -9,9 +9,9 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Floynk for WooCommerce
- * Plugin URI:        https://www.floynk.com/wordpress-plugin
+ * Plugin URI:        https://www.floynk.com/bol-com-repricer-plugin
  * Description:       Bol.com repricer and seller accounts for WooCommerce — manage everything from wp-admin.
- * Version:           1.0.4
+ * Version:           1.0.5
  * Requires at least: 6.2
  * Tested up to:      7.0
  * Requires PHP:      8.2
@@ -45,7 +45,7 @@ if (!defined('WPINC')) {
  */
 
 // Plugin version - increment on each release
-define('FLOYNK_VERSION', '1.0.4');
+define('FLOYNK_VERSION', '1.0.5');
 
 // Plugin database version - increment when database schema changes
 define('FLOYNK_DB_VERSION', '1.0.0');

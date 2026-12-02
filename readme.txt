@@ -1,84 +1,96 @@
 === Floynk for WooCommerce ===
 Contributors: floynk
-Tags: woocommerce, bol.com, repricer, marketplace, pricing
+Tags: woocommerce, bol.com, repricer, koopblok, pricing
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free Bol.com repricer for WooCommerce in wp-admin. Same engine as paid Floynk, with clear starter limits.
+Free Bol.com repricer for WooCommerce in wp-admin. Automate Bol.com buy box pricing up to 500 products with the same engine as Floynk.
 
 == Description ==
 
-**Floynk for WooCommerce** is the official **free** plugin from [Floynk](https://www.floynk.com) for Dutch and Belgian merchants who sell on Bol.com through WooCommerce.
+**Floynk for WooCommerce** is the official **free** Bol.com repricer plugin from [Floynk](https://www.floynk.com/bol-com-repricer-plugin) for Dutch and Belgian merchants who sell on Bol.com alongside their WooCommerce store.
 
-It uses the **same repricer engine as paid Floynk**, but is capped for starters: you manage everything inside **WordPress**, not in the Floynk web app. Install it, open **Floynk** in the admin menu, and follow the setup wizard. Every screen in the plugin is available without a license check or trial countdown — limits are enforced by your free Floynk account on the server, not by hiding features in the plugin.
-
-= Free plugin — limits =
-
-This plugin is fully functional on its own, with these limits on the free Floynk account it creates or connects to:
-
-* **500 products max with repricing turned on** — you can import more offers, but only 500 can be active at once
-* **"Hunt now" / manual price check = once per minute per product** — automatic background repricing is not affected
-* **No Floynk web app** — no login at [app.floynk.com](https://app.floynk.com); no orders, stock sync, or multi-channel dashboard
-* **Bol.com connect in WordPress only** — one WordPress site and one Bol.com seller account per free account
-* **Uninstall + delete account = all data gone** — repricers, imports, and settings are permanently removed from Floynk when you delete the account from plugin settings
-
-Need more than 500 active products, multiple Bol.com accounts, or the full Floynk platform? See [Floynk Repricer](https://www.floynk.com) to upgrade — paid plans use the same repricer engine with higher limits and access to the Floynk app.
+It runs on the **same repricer engine as the paid [Floynk Bol.com Repricer](https://www.floynk.com/bol-repricer)**, built for starters directly inside **WordPress**. Install the plugin, open **Floynk** in wp-admin, connect your Bol.com seller account, and set your minimum and maximum prices per product. Every screen in the plugin is available without a license key or trial countdown — free-tier limits are enforced on your free Floynk account, not by locking plugin screens.
 
 = What this plugin does =
 
-* Bol.com repricer for WooCommerce products — set min/max prices, activate offers, hunt competitor prices, and restore pricing from the product edit screen
-* Bol.com account wizard in wp-admin — add, verify, list, and remove seller accounts without leaving WordPress
-* Repricer settings — global hunt behavior, timing, price rounding, and default min/max formulas
-* Optional product fields for purchase price, shipping cost, EAN, and brand (enable in settings if you do not already have them elsewhere)
-* Onboarding wizard for first-time setup inside wp-admin
-* WooCommerce HPOS (High-Performance Order Storage) compatibility
-* WordPress multisite support
+* **Bol.com repricer in wp-admin** — set minimum and maximum prices, activate offers, run manual price checks ("Hunt now"), and restore pricing directly from the WooCommerce product edit screen
+* **Bol.com account wizard** — connect, verify, list, and remove your Bol.com seller account without leaving WordPress
+* **Repricer settings** — configure hunt behavior, timing, price rounding, and default min/max price formulas
+* **Product overview** — see buy box (koopblok) status, current price, and active repricer state per product
+* **Optional product fields** — enable fields for purchase price, shipping cost, EAN, and brand if you do not already store them in WooCommerce
+* **Built for modern WooCommerce** — compatible with WooCommerce HPOS (High-Performance Order Storage) and WordPress multisite
 
-= Scope =
+= Free plugin limits =
 
-This release is built around **Bol.com repricing and Bol.com account management**. It does not handle WooCommerce checkout, payments, or basic order processing — that stays in WooCommerce and your existing order tools.
+This plugin is free and fully functional on its own, with clear starter limits on the free Floynk account:
+
+* **Up to 500 active products** with repricing turned on at the same time (you can import more offers, but up to 500 can reprice simultaneously)
+* **Manual "Hunt now" limit** — once per minute per product (automatic background repricing is not affected)
+* **One WordPress site and one Bol.com seller account** per free account
+* **WordPress-only** — no login to [app.floynk.com](https://app.floynk.com), and no stock sync, order sync, or multi-channel dashboard
+* **Account deletion removes server data** — uninstalling after clicking **Delete Floynk account** in plugin settings permanently deletes repricers, imports, and settings from Floynk
+
+= Scope & when to upgrade to Floynk =
+
+This free plugin focuses strictly on **Bol.com repricing and Bol.com seller account setup** inside WordPress. It does not handle WooCommerce checkout, payments, stock synchronization, or order processing.
+
+Need more than 500 active products, automatic **stock and order synchronization between WooCommerce and Bol.com**, invoicing, or additional marketplaces (such as Kaufland, Etsy, or Mirakl)? See the full [WooCommerce Bol.com integration](https://www.floynk.com/wordpress-woocommerce) and [Floynk Bol.com Repricer](https://www.floynk.com/bol-repricer) on Floynk Start, Groei, or Pro.
+
+= Nederlands =
+
+**Gratis Bol.com repricer plugin voor WooCommerce** — beheer je Bol.com prijzen en het **koopblok** direct vanuit je eigen WordPress-beheeromgeving.
+
+Met **Floynk for WooCommerce** koppel je jouw eigen Bol.com verkoopaccount in WordPress en stel je per WooCommerce-product (op basis van EAN) een minimum- en maximumprijs in. De plugin draait op dezelfde repricer-engine als het betaalde Floynk-platform, gratis tot **500 actieve producten**.
+
+* **Automatisch prijzen aanpassen op Bol.com** — blijf binnen je eigen minimumprijs en jaag automatisch op het koopblok
+* **Direct vanuit wp-admin** — koppel je Bol.com account en beheer je repricer-instellingen zonder apart dashboard
+* **Duidelijke gratis grenzen** — gratis tot 500 producten tegelijk op repricing, 1 WordPress-site en 1 Bol.com verkoopaccount, zonder tijdslimiet of proefperiode
+* **Volledige WooCommerce Bol.com koppeling nodig?** Deze gratis plugin doet alleen Bol.com repricing. Wil je ook automatische **voorraadsynchronisatie** en **bestellingen** tussen WooCommerce en Bol.com (plus facturatie en kanalen zoals Kaufland en Etsy)? Kijk dan naar de volledige [WooCommerce Bol.com koppeling van Floynk](https://www.floynk.com/wordpress-woocommerce) (pakketten Start, Groei en Pro) of lees meer over de [gratis Bol.com repricer plugin](https://www.floynk.com/bol-com-repricer-plugin).
 
 == Installation ==
 
 1. Install **WooCommerce 7.0** or higher.
 2. Install **Floynk for WooCommerce** from the WordPress.org plugin directory (or upload the zip via **Plugins → Add New → Upload Plugin**).
 3. Activate the plugin.
-4. Go to **Floynk** in the wp-admin menu and complete the setup wizard (store connection, Bol.com accounts, repricer settings).
-5. Open the **Bol.com** tab if you need to add or verify seller accounts.
-6. Edit a WooCommerce product that has an EAN — use the **Floynk Repricer** metabox to activate repricing, set min/max prices, and run a price hunt.
+4. Go to **Floynk** in the wp-admin menu and complete the setup wizard (store connection, Bol.com account, repricer settings).
+5. Open the **Bol.com** tab if you need to add or verify seller credentials.
+6. Edit a WooCommerce product that has an EAN — use the **Floynk Repricer** metabox to activate repricing, set min/max prices, and run a price check.
 
 == Frequently Asked Questions ==
 
-= Do I need to use the Floynk website to run this plugin? =
+= Do I need to use the Floynk web app to run this plugin? =
 
-No. Setup and day-to-day repricer work happen entirely in **wp-admin**. You do not need to log in to the Floynk web app. The plugin talks to the Floynk API in the background for repricing and Bol.com account management.
+No. Setup and day-to-day repricing happen entirely inside **wp-admin**. You do not need to log in to the Floynk web app. The plugin communicates with the Floynk API in the background for repricing and Bol.com account management.
 
 = What are the limits of the free plugin? =
 
-The free account created or connected by this plugin includes:
+The free Floynk account includes:
 
-* Up to **500 products with repricing active** at the same time (you can import more, but only 500 can be on)
-* **One manual "hunt now" per product per minute** — background automatic repricing is unaffected
+* Up to **500 products with repricing active** at the same time (you can import more, but up to 500 can be active)
+* **One manual "Hunt now" per product per minute** (background automatic repricing is unaffected)
 * **One WordPress site and one Bol.com seller account** per free account
-* **No Floynk web app** — no orders, stock sync, or multi-channel dashboard at app.floynk.com
+* **No Floynk web app** — no stock sync, order sync, or multi-channel dashboard at app.floynk.com
 
-See **Free plugin — limits** in the description above for the full list.
+= Does this plugin sync WooCommerce stock and Bol.com orders? =
 
-= Can I use the Floynk web app with this plugin? =
+No. This free WordPress plugin is built strictly for **Bol.com repricing** and **Bol.com account setup** inside WordPress. WooCommerce continues to handle your storefront, checkout, and webshop orders. For two-way stock synchronization, order processing, and invoicing between WooCommerce and Bol.com, use a paid Floynk plan (Start, Groei, or Pro) — see [WooCommerce Bol.com koppeling](https://www.floynk.com/wordpress-woocommerce).
 
-Not on the free tier. This plugin is WordPress-only: you connect Bol.com, configure repricers, and manage prices from wp-admin. The Floynk web app (orders, stock sync, multi-channel tools) is part of paid Floynk plans at [floynk.com](https://www.floynk.com).
+= Synchroniseert deze gratis plugin mijn WooCommerce voorraad en Bol.com bestellingen? =
 
-= How do I get more than 500 active products? =
+Nee. Deze gratis plugin richt zich op **Bol.com repricing** (automatisch prijzen aanpassen voor het koopblok) tot 500 actieve producten vanuit WordPress. Voor automatische **voorraadsynchronisatie**, het verwerken van **Bol.com bestellingen**, facturatie en meerdere verkoopkanalen heb je het betaalde Floynk-platform nodig (Start, Groei of Pro). Lees meer op [floynk.com/wordpress-woocommerce](https://www.floynk.com/wordpress-woocommerce).
 
-Upgrade to a paid Floynk plan at [floynk.com](https://www.floynk.com). Paid plans use the same repricer engine with higher product limits and access to the full Floynk platform. Connect your paid account by pasting its API key in plugin settings — do not create a new free account.
+= Hoe werkt de gratis Bol.com repricer voor het koopblok? =
 
-= Do I need a separate dashboard? =
+Je koppelt je eigen Bol.com verkoopaccount in WordPress en kiest per WooCommerce-product (met EAN) een minimum- en maximumprijs. Floynk past je prijs op Bol.com automatisch aan op basis van je ingestelde grenzen en strategie, zodat je nooit onder je minimumprijs verkoopt. Meer uitleg over de repricer staat op [floynk.com/bol-repricer](https://www.floynk.com/bol-repricer).
 
-No. The plugin is standalone: you configure Bol.com accounts, repricer rules, and product-level pricing from WordPress.
+= How do I get more than 500 active products or multiple Bol.com accounts? =
+
+Upgrade to a paid Floynk plan (**Start**, **Groei**, or **Pro**) via [floynk.com/bol-repricer](https://www.floynk.com/bol-repricer). Paid plans use the same repricer engine with higher limits and full access to the Floynk web app. Connect your paid account by pasting its API key in plugin settings — do not create a new free account.
 
 = Where are my Bol.com credentials stored? =
 
@@ -87,10 +99,6 @@ Bol.com API credentials are sent over HTTPS when you connect an account in the B
 = Does the plugin phone home? =
 
 The plugin communicates with the Floynk API (https://app.floynk.com) for repricing, Bol.com account management, and settings — only after you install the plugin and connect your store. It does not send anonymous telemetry, open-rate pixels, or tracking beacons. See **External services** below.
-
-= Does this plugin handle my orders? =
-
-No. It focuses on Bol.com **repricing** and **seller account** setup. WooCommerce continues to handle orders, checkout, and payments. The plugin does not take over basic order processing.
 
 = What happens if I deactivate the plugin? =
 
@@ -117,6 +125,10 @@ Add `define('FLOYNK_ENVIRONMENT', 'development');` and optionally `define('FLOYN
 5. Per-product metabox — min/max prices, activate, hunt now, and restore.
 
 == Changelog ==
+
+= 1.0.5 =
+* Added a Dutch (`Nederlands`) overview and Dutch FAQ answers for Bol.com repricing, koopblok, and stock/order sync scope.
+* Updated plugin directory tags and deep-linked documentation pages for the free plugin, Bol.com repricer, and full WooCommerce–Bol.com integration.
 
 = 1.0.4 =
 * Clarified free-tier product limits, onboarding/account-deletion behavior, and FAQ copy for the WordPress.org listing.
@@ -150,6 +162,9 @@ Add `define('FLOYNK_ENVIRONMENT', 'development');` and optionally `define('FLOYN
 * WordPress multisite support.
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+Listing and bilingual (EN/NL) documentation update. No code or database changes.
 
 = 1.0.4 =
 Readme and listing clarity release for free-tier limits and account deletion behavior. No database changes.
